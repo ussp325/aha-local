@@ -43,7 +43,7 @@ namespace AhaSmoke
         {
             await Task.Delay(850);
             Pass("实际 WPF 主窗口已创建，Win32 会话通知已注册",dash.IsLoaded&&dash.ActiveProbe!=null&&dash.ActiveProbe.HasNotifications);
-            Pass("窗口首先显示默认星空",dash.BackgroundIndex==0&&dash.BackgroundTitle=="夜航");
+            Pass("窗口首先显示纯色背景",dash.BackgroundIndex==0&&dash.BackgroundTitle=="纯色");
             Record("当前会话状态  "+Foreground.CurrentGate());
             Pass("真实窗口的拖动区与边缘分别命中标题和缩放区域",Hit(dash,dash.Shell,dash.Shell.ActualWidth*.60,20)==2&&Hit(dash,dash.Shell,2,190)==10);
             Pass("暂停、最小化、最大化、关闭和原图键可接收点击",new[]{"Pause","Tray","Maximize","Exit","Zen"}.All(n=>Hit(dash,dash.Shell.Btn(n))==1));
@@ -63,8 +63,8 @@ namespace AhaSmoke
             Click(dash.Home.Btn("BriefCalendar"));await Task.Delay(50);
             Pass("连续登录可进入同一天的完整日历",dash.CalendarView.IsVisible&&dash.ChosenDay==dash.Logins.Today);
             Click(dash.Shell.Btn("HomeTab"));Click(dash.Home.Btn("ExpandStats"));await Task.Delay(65);
-            Pass("展开后可单击上下张、图库、导入、补录、时段、收起",dash.StatsExpanded&&dash.Home.V<Grid>("Chart").IsVisible&&
-                new[]{"PrevCover","Wallpaper","NextCover","HomeImport","HomeAdd","TimeDetails","FoldStats"}.All(n=>Hit(dash,dash.Home.Btn(n))==1));
+            Pass("展开后可单击图库、导入、补录、时段、收起",dash.StatsExpanded&&dash.Home.V<Grid>("Chart").IsVisible&&
+                new[]{"Wallpaper","HomeImport","HomeAdd","TimeDetails","FoldStats"}.All(n=>Hit(dash,dash.Home.Btn(n))==1));
             Click(dash.Home.Btn("MiniKey"));
             Action esc=()=>dash.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice,PresentationSource.FromVisual(dash),Environment.TickCount,Key.Escape){RoutedEvent=Keyboard.PreviewKeyDownEvent});
             esc();
@@ -94,19 +94,14 @@ namespace AhaSmoke
             var picker=dash.CreateCoverDialog();Offscreen(picker);
             picker.ContentRendered+=(s,e)=>{
                 var panel=(FrameworkElement)picker.Content;
-                var buttons=panel.V<System.Windows.Controls.Primitives.UniformGrid>("Current");
-                Click((Button)buttons.Children[1]);
+                Click(panel.Btn("Reset"));
             };
-            Pass("选择器切换到第二张主题并在隔离目录单独保存",picker.ShowDialog()==true&&dash.BackgroundIndex==1&&new Covers(folder).Index==1);
-            Pass("简洁页的背景提示和当前选择同步",dash.Shell.Btn("QuickGallery").ToolTip.ToString().Contains(Covers.Titles[1]));
+            Pass("恢复纯色背景",picker.ShowDialog()==true&&dash.BackgroundIndex==0&&new Covers(folder).Index==0);
             Click(dash.Home.Btn("ExpandStats"));
-            Click(dash.Home.Btn("PrevCover"));Click(dash.Home.Btn("PrevCover"));
-            Pass("前后切换可以跨过默认主题到最后一项",dash.BackgroundIndex==3&&dash.BackgroundTitle==Covers.Titles[3]);
-            Click(dash.Home.Btn("NextCover"));Click(dash.Home.Btn("NextCover"));
             Click(dash.Shell.Btn("CalendarTab"));
             Pass("真实窗口切换到完整登录日历",dash.CalendarView.IsVisible);
             Click(dash.Shell.Btn("HomeTab"));
-            Pass("从其他页面回到总览时自动收起统计，背景选择不丢失",dash.Home.IsVisible&&!dash.StatsExpanded&&dash.Home.Btn("BriefDetails").IsVisible&&dash.BackgroundIndex==1);
+            Pass("从其他页面回到总览时自动收起统计，背景选择不丢失",dash.Home.IsVisible&&!dash.StatsExpanded&&dash.Home.Btn("BriefDetails").IsVisible&&dash.BackgroundIndex==0);
             long reset=Clock.ReadLocal("2026-06-01 04:00",TimeZoneInfo.Local);
             long fake=reset-1;
             using(var gameClock=new Recorder(new MemoryStore()))

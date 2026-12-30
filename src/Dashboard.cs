@@ -339,8 +339,6 @@ namespace Aha
                 case Key.D4:task=()=>Navigate(4);break;
                 case Key.B:task=ChooseCover;break;
                 case Key.T:if(page==0&&!artOnly)task=()=>DisplayStats(!StatsExpanded);break;
-                case Key.Left:if(page==0)task=()=>Step(-1);break;
-                case Key.Right:if(page==0)task=()=>Step(1);break;
                 case Key.I:task=()=>OpenImport(null,null);break;
                 case Key.N:task=()=>Edit(null);break;
                 case Key.P:task=PauseOrResume;break;

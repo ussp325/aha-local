@@ -46,8 +46,8 @@
       <Border Style="{StaticResource Card}" Padding="19,17" Margin="0,13,0,0">
         <StackPanel>
           <TextBlock Style="{StaticResource H2}" Text="背景图库"/>
-          <TextBlock Style="{StaticResource Body}" Margin="0,8,0,0" Text="按 Ctrl+B 选择星空主题或自己的 JPG、PNG。按 Ctrl 加左右方向键切换主题。按 F11 欣赏原图，Esc 返回。"/>
-          <TextBlock Style="{StaticResource Body}" Margin="0,7,0,0" Text="本版没有联网图库。选择本地图片时会在当前用户数据目录中保存一份副本。切换回内置主题会替换副本，原图不变。"/>
+          <TextBlock Style="{StaticResource Body}" Margin="0,8,0,0" Text="按 Ctrl+B 选择自己的 JPG、PNG 或恢复纯色。按 F11 欣赏原图，Esc 返回。"/>
+          <TextBlock Style="{StaticResource Body}" Margin="0,7,0,0" Text="本版没有联网图库。选择本地图片时会在当前用户数据目录中保存一份副本。恢复纯色会删除副本，原图不变。"/>
         </StackPanel>
       </Border>
       <Border Style="{StaticResource Card}" Padding="19,17" Margin="0,13,0,0">

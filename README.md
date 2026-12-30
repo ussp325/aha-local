@@ -2,8 +2,6 @@
 
 Windows 上的双端游玩时长统计工具。仅统计前台进程名为 `StarRail.exe` 的时段，可导入 iPhone 本地日志。无需登录、实时同步或额外运行的服务。
 
-![默认夜航主题，使用内置演示数据](docs/preview.png)
-
 ## 本地运行
 
 适用于 Windows 10 / 11，需要 .NET Framework 4.8 或更高版本。将源码解压到普通用户可写的文件夹。在该文件夹的 PowerShell 中运行以下命令。
@@ -22,7 +20,7 @@ Windows 上的双端游玩时长统计工具。仅统计前台进程名为 `Star
 - 拖入日志、选择文件或粘贴内容，先预览再确认。相同时刻和类型重复导入只计一次。手机只更新到已导入的记录。缺失结束不自动补时，可在「核对」和「游玩明细」修正。
 - 电脑与手机各自合并重叠区间，合计取并集。Windows 本地时间 04:00 开始新游戏日，周一、每月 1 日也从 04:00 起算。有效记录满一秒算当天有游玩，连续登录是本地推算。
 - 点「今日游玩」切换统计范围。Ctrl+T 展开统计，Ctrl+4 打开日历，Ctrl+N 补录，Ctrl+P 暂停和恢复。在「游玩明细」按天汇总后导出 CSV 可查看去重合计。
-- Ctrl+B 可切换自绘主题和本地 JPG、PNG。F11 可看原图。四套天空配色及星轨图标由代码生成，本版没有联网图库和后台下载模块。
+- 默认使用纯色背景。按 Ctrl+B 选择本机 JPG、PNG 或恢复纯色，按 F11 查看原图。图片只保存在本机。
 
 ## 记录保存在何处
 
@@ -47,7 +45,7 @@ Windows 上的双端游玩时长统计工具。仅统计前台进程名为 `Star
 | 导入、异常配对、合并、导出 | src/Import.cs、src/Model.cs、src/Statistics.cs |
 | 游戏日和连续登录 | src/LoginCalendar.cs、src/CalendarPage.cs |
 | 总览、日历、操作窗口 | ui/*.xaml、src/Dashboard.cs |
-| 本地主题与应用图标 | src/Sky.cs、src/Panorama.cs、tools/Icon.cs |
+| 本地背景与应用图标 | src/Covers.cs、src/Panorama.cs、tools/Icon.cs |
 
 ## 声明
 

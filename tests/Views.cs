@@ -167,28 +167,17 @@ namespace AhaViews
                 Render(dash,"38-normal",1280,750);
                 Click(dash.Home.Btn("ExpandStats"));Render(dash,"43-stats",1280,750);
                 Pass("对比首页和展开面板的插画像素，展开不会重新取景或移动画面",ReadArtwork("43-stats").SequenceEqual(ReadArtwork("22-large")));
-                Pass("侧边导航与头像列移除，横向功能页和上下张切换可见",dash.Shell.V<StackPanel>("PageTabs").Orientation==Orientation.Horizontal&&Contained(dash.Home.Btn("PrevCover"),dash.Home)&&Contained(dash.Home.Btn("NextCover"),dash.Home));
-                Click(dash.Home.Btn("PrevCover"));Pass("从初始主题切回最后一张",dash.BackgroundIndex==3);Click(dash.Home.Btn("NextCover"));
+                Pass("横向导航和本地选图可用",dash.Shell.V<StackPanel>("PageTabs").Orientation==Orientation.Horizontal&&Contained(dash.Home.Btn("Wallpaper"),dash.Home));
                 var picker=dash.CreateCoverDialog();
-                Render(picker,"27-wallpapers",847,348);
+                Render(picker,"27-wallpapers",540,235);
                 var selector=(FrameworkElement)picker.Content;
-                Pass("本机图库有四个主题和本地选图入口，未提供联网控件",selector.FindName("Check")==null&&selector.FindName("Auto")==null&&selector.Btn("Local").IsEnabled&&selector.V<System.Windows.Controls.Primitives.UniformGrid>("Current").Children.Count==4);
+                Pass("可选图或恢复纯色",selector.Btn("Local").IsEnabled&&selector.Btn("Reset").IsEnabled);
                 Pass("展开后设备统计、趋势和七日登录进度完整",dash.StatsExpanded&&dash.Home.V<Grid>("TrendPage").Visibility==Visibility.Visible&&dash.Home.V<System.Windows.Controls.Primitives.UniformGrid>("WeekMarks").Children.Count==7&&dash.Home.Txt("WeekNote").Text.Contains("1 天"));
-                Pass("默认显示夜航，程序内没有外部绘画文件",dash.BackgroundIndex==0&&dash.BackgroundTitle=="夜航"&&
+                Pass("默认显示纯色，程序内没有外部绘画文件",dash.BackgroundIndex==0&&dash.BackgroundTitle=="纯色"&&
                     !typeof(UI).Assembly.GetManifestResourceNames().Any(n=>n.EndsWith(".png")||n.EndsWith(".jpg")||n.EndsWith(".webp")));
-                Pass("四个主题可直接生成 16 比 9 的背景",Enumerable.Range(0,4).All(k=>{var b=Sky.Draw(k,320);return b.PixelWidth==320&&b.PixelHeight==180;}));
-
-                for(int i=1;i<=3;i++)
-                {
-                    Click(dash.Home.Btn("NextCover"));Click(dash.Home.Btn("FoldStats"));Render(dash,"30-theme-"+i,1280,750);
-                    Pass("向后切换为 "+Covers.Titles[i]+"，收起统计后不改变背景和合计",dash.BackgroundIndex==i&&dash.Home.Txt("BriefTime").Text=="01:10:00"&&CompactFits(dash));
-                    Render(dash,"31-compact-"+i,830,510);
-                    Click(dash.Home.Btn("ExpandStats"));
-                    if(i==2)Render(dash,"44-theme-detail",1280,750);
-                }
                 Click(dash.Shell.Btn("Zen"));Render(dash,"32-zen",1280,750);
                 Pass("原图模式保留退出按钮，隐藏其余界面",dash.Shell.V<Grid>("BodyArea").Visibility==Visibility.Collapsed&&dash.Shell.Btn("LeaveZen").Visibility==Visibility.Visible);
-                Click(dash.Shell.Btn("LeaveZen"));Click(dash.Home.Btn("NextCover"));Render(dash,"33-return",1280,750);
+                Click(dash.Shell.Btn("LeaveZen"));Render(dash,"33-return",1280,750);
                 Pass("返回默认图与统计界面",dash.BackgroundIndex==0&&Contained(dash.Home.V<Border>("Console"),dash.Home));
                 var modes=dash.Home.V<System.Windows.Controls.Primitives.UniformGrid>("Ranges");
                 Click((Button)modes.Children[2]);
@@ -203,23 +192,23 @@ namespace AhaViews
                 Click(dash.Home.Btn("ChartDate"));
                 Pass("点击区间返回最近七天，时长始终可见",dash.Home.V<Grid>("StatsPage").Visibility==Visibility.Visible&&dash.TrendEnd.Day==15);
                 string testFolder=Path.Combine(folder,"covers");Directory.CreateDirectory(testFolder);
-                var preference=new Covers(testFolder);preference.Choose(1);
-                Pass("重开后恢复选中的本地主题",new Covers(testFolder).Index==1);
-                preference.Choose(0);
-                Pass("选择默认主题后可持久化",new Covers(testFolder).Index==0);
+                File.WriteAllBytes(Path.Combine(testFolder,"cover.dat"),new byte[]{3});
+                var preference=new Covers(testFolder);
+                Pass("旧背景编号回退到纯色",preference.Image==null&&preference.Warning==null);
                 string own=Path.Combine(testFolder,"example.jpg");
-                var jpg=new JpegBitmapEncoder();jpg.Frames.Add(BitmapFrame.Create(Sky.Draw(2,480)));
+                var jpg=new JpegBitmapEncoder();jpg.Frames.Add(BitmapFrame.Create(Covers.Decode(File.ReadAllBytes(Path.Combine(folder,"01-home.png")))));
                 using(var f=File.Create(own))jpg.Save(f);
                 var originalBytes=File.ReadAllBytes(own);
                 preference.ChooseFile(own);
                 Pass("本地 JPG 复制后可重开，原图内容不变",new Covers(testFolder).Index==-1&&originalBytes.SequenceEqual(File.ReadAllBytes(own)));
                 bool denied=false;try{preference.ChooseFile(Path.Combine("samples","StarRail.txt"));}catch(InvalidDataException){denied=true;}
                 Pass("错误图片保留上次选择，PNG 可用",denied&&new Covers(testFolder).Index==-1&&Covers.Decode(File.ReadAllBytes(Path.Combine(folder,"01-home.png"))).PixelWidth==1034);
-                preference.Choose(0);
+                preference.Reset();
+                Pass("恢复纯色后保留原图",new Covers(testFolder).Image==null&&File.Exists(own));
                 File.WriteAllText(Path.Combine(testFolder,"cover.dat"),"broken");
                 var reset=new Covers(testFolder);
-                Pass("损坏的图片设置回退到默认壁纸，不影响账本",reset.Index==0&&reset.Warning!=null);
-                preference.Choose(0);
+                Pass("损坏的图片设置回退到纯色，不影响账本",reset.Index==0&&reset.Warning!=null);
+                preference.Reset();
                 var z=TimeZoneInfo.Local;
                 long gameReset=Clock.ReadLocal("2026-06-15 04:00",z);
                 long simulatedTime=gameReset+1800;

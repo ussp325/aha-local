@@ -51,7 +51,7 @@ StarRail*.txt
 !samples/StarRail.txt
 !docs/手机空白模板/StarRail.txt
 
-# Local gallery or personal screenshots. The public preview is generated from fixed data.
+# Local gallery or personal screenshots.
 /assets/
 *.jpg
 *.jpeg
@@ -59,4 +59,3 @@ StarRail*.txt
 *.webp
 *.gif
 *.pdf
-!docs/preview.png

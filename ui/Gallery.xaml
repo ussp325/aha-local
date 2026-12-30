@@ -7,12 +7,11 @@
     </DockPanel>
     <TextBlock x:Name="How" Style="{StaticResource Caption}" Margin="0,8,0,0"/>
   </StackPanel>
-  <UniformGrid Grid.Row="1" Columns="4" Rows="1" x:Name="Current" Margin="21,0,21,8"/>
   <Border Grid.Row="2" Background="#152035" Padding="25,14">
     <DockPanel>
       <Button x:Name="Close" DockPanel.Dock="Right" Content="完成" IsCancel="True" Style="{StaticResource Primary}" Padding="23,8"/>
       <Button x:Name="Local" DockPanel.Dock="Left" Content="选择本地图片…" Style="{StaticResource SoftBtn}"/>
-      <TextBlock Style="{StaticResource Caption}" Margin="16,0" Text="JPG 或 PNG，最大 20 MiB"/>
+      <Button x:Name="Reset" Content="恢复纯色" Style="{StaticResource SoftBtn}" Margin="12,0"/>
     </DockPanel>
   </Border>
 </Grid>

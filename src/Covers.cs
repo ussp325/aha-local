@@ -4,16 +4,14 @@ using System.Windows.Media.Imaging;
 
 namespace Aha
 {
-    // 内置主题运行时绘制。用户只需选择自己的图片，不需要准备素材目录。
     public sealed class Covers
     {
-        public static readonly string[] Titles={"夜航","落日","潮汐","暮紫"};
         const int MaxBytes=20*1024*1024;
         readonly string file;
         public int Index {get;private set;}
         public BitmapSource Image {get;private set;}
         public string Warning {get;private set;}
-        public string Title(int n){return n<0?"我的图片":Titles[n];}
+        public string Title {get{return Image==null?"纯色":"我的图片";}}
         public Covers(string folder)
         {
             file=String.IsNullOrEmpty(folder)?null:Path.Combine(folder,"cover.dat");
@@ -23,12 +21,10 @@ namespace Aha
                 {
                     byte[] data=Read(file);
                     if(data.Length>1){Image=Decode(data);Index=-1;return;}
-                    if(data[0]>=Titles.Length)throw new InvalidDataException();
-                    Index=data[0];Image=Sky.Draw(Index,1920);return;
+                    // 旧版的单字节背景编号按纯色处理。
                 }
-                catch(Exception){Warning="无法读取已选背景，已恢复内置主题。";}
+                catch(Exception){Warning="无法读取已选背景，已恢复纯色背景。";}
             }
-            Index=0;Image=Sky.Draw(Index,1920);
         }
         static byte[] Read(string path)
         {
@@ -77,11 +73,10 @@ namespace Aha
             File.WriteAllBytes(temp,bytes);
             if(File.Exists(file))File.Replace(temp,file,null,true);else File.Move(temp,file);
         }
-        public void Choose(int n)
+        public void Reset()
         {
-            if(n<0||n>=Titles.Length)throw new ArgumentOutOfRangeException("n");
-            var image=Sky.Draw(n,1920);
-            Persist(new[]{(byte)n});Index=n;Image=image;
+            if(file!=null)File.Delete(file);
+            Index=0;Image=null;
         }
         public void ChooseFile(string path)
         {

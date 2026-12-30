@@ -192,17 +192,15 @@
     <StackPanel x:Name="StatsActions" Orientation="Horizontal" HorizontalAlignment="Right">
     <Border x:Name="Gallery" HorizontalAlignment="Right" Margin="0,0,1,14" Height="36" CornerRadius="8" Background="#CF111928" BorderThickness="1" BorderBrush="#38FFFFFF">
       <StackPanel Orientation="Horizontal">
-        <Button x:Name="PrevCover" Style="{StaticResource Arrow}" Content="‹" ToolTip="上一张背景" AutomationProperties.Name="上一张背景"/>
         <Button x:Name="Wallpaper" Style="{StaticResource Quiet}" Padding="6,4" ToolTip="背景图库  Ctrl+B" AutomationProperties.Name="打开背景图库">
           <StackPanel Orientation="Horizontal">
             <Path Style="{StaticResource DialIcon}" Data="M2,1 H18 Q20,1 20,3 V15 Q20,17 18,17 H2 Q0,17 0,15 V3 Q0,1 2,1 Z M1,14 L7,8 12,13 15,10 20,15 M14,5 A1.5,1.5 0 1 0 14.01,5"/>
             <TextBlock Text="背景" Foreground="#EFDAAC" FontSize="12.5" FontWeight="SemiBold" Margin="8,0,0,0"/>
             <Border Width="1" Height="12" Background="#555E70" Margin="10,0"/>
-            <TextBlock x:Name="PictureName" Foreground="#ECF0F8" FontSize="12.5" Text="夜航"/>
+            <TextBlock x:Name="PictureName" Foreground="#ECF0F8" FontSize="12.5" Text="纯色"/>
             <Path Style="{StaticResource DialIcon}" Width="10" Height="6" Margin="11,1,1,0" Data="M0,0 L5,5 10,0"/>
           </StackPanel>
         </Button>
-        <Button x:Name="NextCover" Style="{StaticResource Arrow}" Content="›" ToolTip="下一张背景" AutomationProperties.Name="下一张背景"/>
       </StackPanel>
     </Border>
     <Button x:Name="FoldStats" HorizontalAlignment="Left" Style="{StaticResource Quiet}" Background="#E3111928" BorderBrush="#38FFFFFF" Margin="12,0,0,14"
