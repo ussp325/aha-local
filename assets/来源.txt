@@ -1,0 +1,58 @@
+aha 1.5.0  |  界面素材与版本说明
+
+本工具为独立的个人时长记录工具。宣传图及游戏标志归相应权利人所有。随附的代码和设计不代表游戏发行方，也不授予额外的图片使用权。
+
+风车与字标
+
+左上角的彩色风车参考了用户提供图片里的蓝、红、黄、绿四片风叶和红底金边的双箭头。tools\Icon.cs 用几何路径分别绘制各尺寸，不依赖原截图。aha 字标、导航指示、按钮样式、底部星轨由 ui\Main.xaml、ui\Theme.xaml、ui\Home.xaml 和 src\Panorama.cs 绘制。应用没有把启动器界面截图或风车参考截图打包进去。
+
+1. classic.png  |  经典 · 星穹列车
+用户提供的 2200 × 1100 PNG 原图。资源字节与上传文件完全一致，程序仅调整显示比例、位置及边缘明暗。
+SHA-256  8C8B1CFBE4F6FE1DBB3AA9E1661A6B996897C6C0C693C13EF0C8306CD76B7AB8
+
+国服 4.8「来自胶卷的旅客」
+核对日期为 2026-12-27，版本资料和角色见官网。
+https://sr.mihoyo.com/?nav=character
+https://sr.mihoyo.com/news/168258?nav=news
+米哈游启动器的公开静态图清单（取 hkrpg_cn 的 background.url）
+https://hyp-api.mihoyo.com/hyp/hyp-connect/api/getAllGameBasicInfo?launcher_id=jGHBHlcOq1&language=zh-cn
+
+以下 3 张图来自官方 2560 × 1440 WebP。为兼容未安装 WebP 解码器的 .NET Framework 4.8，打包前保持原分辨率转存为 JPEG（质量 96，4:4:4）。未拼接界面截图。活动名称和日期为原图中的文字，程序不提供游戏活动入口。
+
+2. film.jpg  |  4.8 · 来自胶卷的旅客
+https://launcher-webstatic.mihoyo.com/launcher-public/2026/12/08/bcf0691ba8052d7f74c2baab0082ed22_5509348353370165878.webp
+原 WebP SHA-256  3FA7474CDD01B24A9D4319BB8A4A94381581E38A1DFAF40015465BC7E4BA51AB
+内嵌 JPG SHA-256  1C5E9A29E06793E7848770431D7D0C01A2236B27F023E55CE82E93F670304203
+
+3. ellen.jpg  |  艾莲 · 深海勿扰
+https://launcher-webstatic.mihoyo.com/launcher-public/2026/12/18/5c2f5d90d3e747e7fd727f3d037fcdf2_6078141038223264574.webp
+原 WebP SHA-256  14BEE3826DD14988493FD4EA2AE5487E01296BFF65FEFF020921A8735C24DC50
+内嵌 JPG SHA-256  855E150C6BA0742D8268B4D738D275B2B5566435743F42B79E0C26F36205C86A
+
+4. astra.jpg  |  耀嘉音 · 芳华绝耀
+https://launcher-webstatic.mihoyo.com/launcher-public/2026/12/18/e6fdfe181e57d447fa790caf8a92c4d1_3589621566847562366.webp
+原 WebP SHA-256  5F23C90901670956252D1B7C59A38774F9FEE47E43512B343B9E494F0BE407DE
+内嵌 JPG SHA-256  D860ECAE15C0A1866B4AE1A47BA5649BABCB6F49401CCC7792A43CDEDE6CBD7E
+
+早期版本图片由 PlayStation 游戏页面提供，分辨率 1920 × 1080。
+https://www.playstation.com/en-us/games/honkai-star-rail/
+
+5. voyage.jpg  |  星穹铁道 4.2 主视觉
+https://gmedia.playstation.com/is/image/SIEPDC/honkai-star-rail-4.2-keyart-01-en-15apr26?fmt=jpeg&wid=1920&qlt=95
+SHA-256  87607A5D3FA220101C94DAC889827C7B37C003DA71E1F6A7AF86FDB91FE68C68
+
+6. snow.jpg  |  游戏场景截图，程序内标为“雪原远望”
+https://gmedia.playstation.com/is/image/SIEPDC/honkai-star-rail-screenshot-12-en-06mar23?fmt=jpeg&wid=1920&qlt=95
+SHA-256  DE3B4F87DC327240E54B44F12CCA88351412D971C802DB514D864347B08CACDD
+
+7. trailblazer.jpg  |  游戏场景截图，程序内标为“开拓者”
+https://gmedia.playstation.com/is/image/SIEPDC/honkai-star-rail-screenshot-13-en-06mar23?fmt=jpeg&wid=1920&qlt=95
+SHA-256  C04566DB7588A1B695586E29FDD6F5111D55A51438AABC883812FBBBD3AE7E5C
+
+自动更新的来源和范围
+
+程序内置以上 7 张图片便于离线使用。首次启动的默认图仍是经典列车组。正式窗口启动时和每 6 小时通过上面的米哈游启动器公开接口检查，仅取国服 hkrpg_cn 的 backgrounds[].background.url。活动链接、账号、视频和其他游戏的图片不参与。用户可在「背景图库」里关闭自动更新，或按需手动检查。演示模式不联网。
+
+公开清单提供的是宣传主视觉和角色活动用的横向图片，数量、顺序和画面文字由官方决定。程序不绘制启动器截图中的操作栏，素材内原有的标志、活动标题和日期会保留。未知图片按清单位置标注为「本期主视觉」或「本期插画」。Ctrl+B 打开图库，F11 欣赏整张图片，Esc 返回。
+
+遇到 WebP，程序向同一米哈游 CDN 请求 ?x-oss-process=image/quality,q_95/format,jpg。实际返回的 JPEG 与上面随包内置的离线转存版本在编码和校验值上有所区别。此次实测分辨率均为 2560 × 1440。阅读测试报告的「国服启动器」部分可查看下载地址、响应大小和验证结果。在线来源或格式若有变化，可在 src\LauncherArt.cs 更新解析规则并重新构建。
